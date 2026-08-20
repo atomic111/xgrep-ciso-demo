@@ -3,6 +3,7 @@
 Two classic RCE primitives: insecure deserialization (pickle) and dynamic code
 evaluation (eval), both fed straight from the request.
 """
+import ast
 import pickle
 
 from flask import Blueprint, request
@@ -32,4 +33,4 @@ def eval_route():
 
 def evaluate(expression):
     # SINK: attacker-controlled expression passed to eval -> code injection.
-    return eval(expression)
+    return ast.literal_eval(expression)
